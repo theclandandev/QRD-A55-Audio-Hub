@@ -1,0 +1,24 @@
+# Estado pessoal e logs
+hub_state.json
+hub_state.prev.json
+*.log
+*.bak
+
+# Binarios compilados e instaladores de terceiros (EXE vai em GitHub Releases)
+*.exe
+backups/
+_extras/
+_apo_referencia/
+
+# Arte bruta e scripts temporarios
+icone.png
+qrd_a55_256.png
+diag_*.txt
+diag_*.ps1
+diagnostico_*.txt
+corrigir_*.ps1
+aplicar_*.ps1
+gerar_icone.ps1
+converter_icone.ps1
+instalar_splash.ps1
+Abrir_QRD_A55_Hub.bat

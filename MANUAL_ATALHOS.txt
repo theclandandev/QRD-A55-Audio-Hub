@@ -1,0 +1,19 @@
+﻿QRD A55 AUDIO HUB (v7.6.15) - ATALHOS E INSTRUCOES
+====================================================
+
+Perfis (Equalizer APO - qrd_profiles_tuning.txt):
+  - Competitivo : clareza e direcao (Preamp -3.5 dB)
+  - Imersao     : graves e ambiencia (Preamp -4.0 dB)
+  - Musica      : equilibrio geral (Preamp -2.5 dB)
+  - Referencia  : curva neutra (Preamp -3.0 dB)
+
+Reset limpo (Personalizado):
+  - 2 cliques rapidos em BtnPreset4 zeram o EQ sem derrubar o volume.
+  - Auditoria em: C:\QRD_A55_Hub\reset_debug.log
+
+Recuperacao:
+  - Baseline oficial: hub_state.baseline.json
+  - Se o estado baguncar: feche o Hub e copie hub_state.baseline.json sobre hub_state.json.
+
+Outro PC:
+  - Extraia o ZIP e rode RESTAURAR_AQUI.bat como Administrador.

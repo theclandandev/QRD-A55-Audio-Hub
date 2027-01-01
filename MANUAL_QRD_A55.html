@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QRD A55 Audio Hub · Guia Interativo</title>
+<style>
+  :root{--bg:#121316;--card:#1b1d22;--card2:#22252c;--line:#2e323b;--txt:#f3f4f6;--mut:#9ca3af;--ok:#22c55e;--acc:#60a5fa;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Segoe UI,system-ui,sans-serif;padding:24px}
+  .wrap{max-width:920px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+  .title h1{margin:0;font-size:20px} .sub{display:flex;gap:14px;color:var(--mut);font-size:12px;margin-top:4px}
+  .dot{color:var(--ok)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+  .tab{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:600}
+  .tab.active{background:var(--card2);color:var(--txt);border-color:var(--acc)}
+  .panel{display:none} .panel.active{display:block}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:15px} .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card2);color:var(--acc);border:1px solid var(--line)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+  code{font-family:Consolas,monospace;font-size:12px;color:#dbeafe;word-break:break-all}
+  .btn{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:12px}
+  .btn:hover{border-color:var(--acc)}
+  .toast{position:fixed;right:20px;bottom:20px;background:#1f2937;border:1px solid var(--ok);color:#ecfdf5;padding:10px 14px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.2s}
+  .toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="title">
+      <h1>QRD A55 Audio Hub <span style="color:var(--mut);font-weight:400">v7.6.15</span></h1>
+      <div class="sub"><span><span class="dot">●</span> Equalizer APO</span><span>·</span><span>Guia Interativo de Uso</span></div>
+    </div>
+    <input id="q" placeholder="Filtrar atalho ou perfil..." style="background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;width:230px">
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-t="perfis">Perfis & EQ</button>
+    <button class="tab" data-t="atalhos">Atalhos & Reset</button>
+    <button class="tab" data-t="backup">Backup & Outro PC</button>
+    <button class="tab" data-t="logs">Logs & Arquivos</button>
+  </div>
+
+  <section id="perfis" class="panel active">
+    <div class="grid">
+      <div class="card"><span class="pill">Preamp -3.5 dB</span><h3>Competitivo</h3><p style="color:var(--mut);margin:0">Clareza de médios e agudos para passos e direção.</p></div>
+      <div class="card"><span class="pill">Preamp -4.0 dB</span><h3>Imersão</h3><p style="color:var(--mut);margin:0">Corpo nos graves e ambiência para campanha e filmes.</p></div>
+      <div class="card"><span class="pill">Preamp -2.5 dB</span><h3>Música</h3><p style="color:var(--mut);margin:0">Equilíbrio geral para reprodução contínua.</p></div>
+      <div class="card"><span class="pill">Preamp -3.0 dB</span><h3>Referência</h3><p style="color:var(--mut);margin:0">Curva neutra para conferência e edição.</p></div>
+    </div>
+  </section>
+
+  <section id="atalhos" class="panel">
+    <div class="row"><div><strong>Reset limpo do Personalizado</strong><div style="color:var(--mut);font-size:12px">2 cliques rápidos em BtnPreset4 zeram o EQ sem derrubar o volume global.</div></div><span class="pill">BtnPreset4</span></div>
+    <div class="row"><div><strong>Include no Equalizer APO</strong><div style="color:var(--mut);font-size:12px">Linha usada para vincular os perfis ao config.txt.</div><code>Include: C:\QRD_A55_Hub\qrd_profiles_tuning.txt</code></div><button class="btn" data-copy="Include: C:\QRD_A55_Hub\qrd_profiles_tuning.txt">Copiar</button></div>
+  </section>
+
+  <section id="backup" class="panel">
+    <div class="row"><div><strong>Restaurar baseline de fábrica</strong><div style="color:var(--mut);font-size:12px">Feche o Hub e copie hub_state.baseline.json sobre hub_state.json.</div><code>copy /Y C:\QRD_A55_Hub\hub_state.baseline.json C:\QRD_A55_Hub\hub_state.json</code></div><button class="btn" data-copy="copy /Y C:\QRD_A55_Hub\hub_state.baseline.json C:\QRD_A55_Hub\hub_state.json">Copiar</button></div>
+    <div class="row"><div><strong>Migrar para outro PC</strong><div style="color:var(--mut);font-size:12px">Extraia HUB QRD A55.zip e execute RESTAURAR_AQUI.bat como Administrador.</div><code>RESTAURAR_AQUI.bat</code></div><button class="btn" data-copy="RESTAURAR_AQUI.bat">Copiar</button></div>
+  </section>
+
+  <section id="logs" class="panel">
+    <div class="row"><div><strong>Pasta principal</strong><code>C:\QRD_A55_Hub</code></div><button class="btn" data-copy="C:\QRD_A55_Hub">Copiar</button></div>
+    <div class="row"><div><strong>Auditoria de reset</strong><code>C:\QRD_A55_Hub\reset_debug.log</code></div><button class="btn" data-copy="C:\QRD_A55_Hub\reset_debug.log">Copiar</button></div>
+    <div class="row"><div><strong>Log da bandeja</strong><code>C:\QRD_A55_Hub\tray_debug.log</code></div><button class="btn" data-copy="C:\QRD_A55_Hub\tray_debug.log">Copiar</button></div>
+  </section>
+</div>
+<div id="toast" class="toast">Copiado</div>
+<script>
+  const tabs=[...document.querySelectorAll('.tab')], panels=[...document.querySelectorAll('.panel')];
+  tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');});
+  document.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=async()=>{await navigator.clipboard.writeText(btn.dataset.copy);const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1400);});
+  document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.card,.row').forEach(el=>{el.style.display=!v||el.innerText.toLowerCase().includes(v)?'':'none';});};
+</script>
+</body>
+</html>
